@@ -1,16 +1,15 @@
 # 4-BIT-RIPPLE-COUNTER
 
-**AIM:**
-
+## AIM:
 To implement  4 Bit Ripple Counter using verilog and validating their functionality using their functional tables
 
-**SOFTWARE REQUIRED:**
 
+## SOFTWARE REQUIRED:
 Quartus prime
 
-**THEORY**
 
-**4 Bit Ripple Counter**
+## THEORY
+### 4 Bit Ripple Counter
 
 A binary ripple counter consists of a series connection of complementing flip-flops (T or JK type), with the output of each flip-flop connected to the Clock Pulse input of the next higher-order flip-flop. The flip-flop holding the least significant bit receives the incoming count pulses. The diagram of a 4-bit binary ripple counter is shown in Fig. below.
 
@@ -22,19 +21,49 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 ![image](https://github.com/naavaneetha/4-BIT-RIPPLE-COUNTER/assets/154305477/85e1958a-2fc1-49bb-9a9f-d58ccbf3663c)
 
-**Procedure**
+## Procedure
 
-/* write all the steps invloved */
 
-**PROGRAM**
+## PROGRAM
+Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
 
-/* Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
+Developed by: HARI V
 
- Developed by: RegisterNumber:
-*/
+RegisterNumber: 212225040106
+```
 
-**RTL LOGIC FOR 4 Bit Ripple Counter**
+module ripple_counter (
+    input clk,
+    output [3:0] count
+);
 
-**TIMING DIGRAMS FOR 4 Bit Ripple Counter**
+reg [3:0] q;
 
-**RESULTS**
+initial
+    q = 4'b0000;
+
+always @(negedge clk)
+    q[0] <= ~q[0];
+
+always @(negedge q[0])
+    q[1] <= ~q[1];
+
+always @(negedge q[1])
+    q[2] <= ~q[2];
+
+always @(negedge q[2])
+    q[3] <= ~q[3];
+
+assign count = q;
+
+endmodule
+```
+
+## RTL LOGIC FOR 4 Bit Ripple Counter
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/af78c0d3-0e81-4686-a7f8-7849e6f47623" />
+
+## TIMING DIGRAMS FOR 4 Bit Ripple Counter
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/1c79e74c-af3d-48ee-aeff-8807c9f29ad5" />
+
+## RESULTS
+Thus the above logigates program is verified successfuly in QUTRUS II using verilog HDL...
